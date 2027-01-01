@@ -21,7 +21,7 @@ COPY web/ ./
 RUN mkdir -p /src/pitangus/app && pnpm run build
 
 # ---------- 2. runtime ----------
-FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS app
+FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2 AS app
 ARG VERSION=dev
 # 29.9.0 came out on 2026-10-09: a security exception to the week-old rule (Go 1.26.9's standard library fixes,
 # CVE-2026-78667 and CVE-2026-97031 among them). The exception stops mattering on 2026-10-16.
