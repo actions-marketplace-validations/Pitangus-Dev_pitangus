@@ -1,7 +1,7 @@
 # Runtime dependencies: what goes into the image. requirements.txt is generated from this file (`make lock`) with every
 # package, transitive ones included, pinned with its hashes; edit here, never there.
 # RS256 signature of the GitHub App JWT and AES-GCM for the secrets vault.
-cryptography>=43,<51
+cryptography>=51.0.1,<52
 # PDF reports for findings and threat models.
 reportlab>=5.1.3,<6
 # HTTP API: FastAPI on Starlette, the Uvicorn ASGI server and Pydantic validation.
