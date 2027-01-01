@@ -8,4 +8,4 @@ mypy==2.5.0
 # HTTP client for the tests (Starlette's TestClient).
 httpx==0.29.0
 # Property-based tests: generated inputs for the invariants of identity, merging and the registry (tests/test_invariants.py).
-hypothesis==6.177.1
+hypothesis==6.179.0
