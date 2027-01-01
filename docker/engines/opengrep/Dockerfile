@@ -3,7 +3,7 @@
 # one was also verified with Cosign, see VERIFY.md). If it doesn't match, the image isn't built.
 # No network at runtime: SAST doesn't need it.
 # The download runs natively (it picks the binary by TARGETARCH); only the final stage is per architecture.
-FROM --platform=$BUILDPLATFORM debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS download
+FROM --platform=$BUILDPLATFORM debian:12-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS download
 ARG TARGETARCH
 ARG OPENGREP_VERSION=1.30.0
 ARG SHA_AMD64=35779bdd72e92129c8df2a77f0c55e8c08356801ea92591ef32108d6b28d564c
@@ -18,7 +18,7 @@ RUN set -eu; \
     curl -fsSL --proto '=https' --tlsv1.2 -o /opengrep "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/${artifact}"; \
     echo "${sha}  /opengrep" | sha256sum -c -
 
-FROM debian:12-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:12-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 # The binary embeds a Python runtime: without a UTF-8 locale it can't read rules with accented text.
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 PYTHONUTF8=1 PYTHONIOENCODING=utf-8
 # Debian's security fixes released after the pinned digest are taken in at build time.
